@@ -1,0 +1,354 @@
+/*
+ * FILE:    civic_pulse/client/src/styles/base.css
+ * MODULE:  Design System
+ * OWNER:   Member 1
+ * PURPOSE: Base element styles + the shared classes every page reuses
+ *          (buttons, cards, chips, forms, nav, footer, states).
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Headings: weight 400, tracking tightens as size grows (Replit discipline) */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  color: var(--ink-heading);
+  margin: 0 0 var(--space-md);
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0 0 var(--space-md);
+}
+
+/* ---- Layout helpers ---- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.page {
+  padding: var(--space-xl) 0 var(--space-section);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.56px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  padding: 0 20px;
+  height: 44px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-deep);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-outline:hover:not(:disabled) {
+  background: #fff4f0;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-heading);
+  border-color: var(--hairline);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-soft);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-bg);
+}
+.btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.btn-block {
+  width: 100%;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+}
+
+/* ---- Chips / badges ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--surface-chip);
+  color: var(--ink-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+.badge-active {
+  background: var(--status-active-bg);
+  color: var(--status-active-ink);
+}
+.badge-planned {
+  background: var(--status-planned-bg);
+  color: var(--status-planned-ink);
+}
+.badge-completed {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-ink);
+}
+.badge-cancelled {
+  background: var(--status-cancelled-bg);
+  color: var(--status-cancelled-ink);
+}
+
+/* ---- Forms ---- */
+.field {
+  margin-bottom: var(--space-md);
+}
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 460;
+  color: var(--ink-heading);
+  margin-bottom: 6px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 60, 0, 0.12);
+}
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+/* Field-level error text, shown under an input */
+.field-error {
+  display: block;
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.field input.has-error,
+.field textarea.has-error,
+.field select.has-error {
+  border-color: var(--danger);
+}
+
+/* A form-wide message box */
+.alert {
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: var(--space-md);
+}
+.alert-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ---- Navbar ---- */
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink-heading);
+  letter-spacing: -0.02em;
+}
+.nav-brand:hover {
+  text-decoration: none;
+}
+.nav-logo {
+  width: 22px;
+  height: 22px;
+  background: var(--primary);
+  border-radius: 7px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 14px;
+}
+.nav-links a {
+  color: var(--ink-heading);
+}
+
+/* ---- Footer ---- */
+.footer {
+  background: var(--canvas);
+  border-top: 1px solid var(--hairline);
+  padding: var(--space-xl) 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* ---- States (loading / empty) ---- */
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--hairline);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: var(--space-xl) auto;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.empty-state {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--ink-muted);
+}
+.empty-state h3 {
+  color: var(--ink-heading);
+}
+
+/* ---- Small helpers ---- */
+.stack-sm > * + * {
+  margin-top: var(--space-sm);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 32px;
+  }
+  .nav-links {
+    gap: var(--space-sm);
+  }
+}

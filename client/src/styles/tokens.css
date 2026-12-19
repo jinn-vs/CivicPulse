@@ -1,0 +1,71 @@
+/*
+ * FILE:    civic_pulse/client/src/styles/tokens.css
+ * MODULE:  Design System
+ * OWNER:   Member 1
+ * PURPOSE: All design values in one place (colors, fonts, spacing, radius)
+ *          Adapted from the DESIGN-replit.md language: warm cream, flat fills,
+ *          1px hairlines, radius that grows with the object, orange accent.
+ *          Change a value here and it updates everywhere.
+ */
+
+:root {
+  /* Surfaces */
+  --canvas: #faf6f1; /* warm cream page background */
+  --surface: #ffffff; /* cards */
+  --surface-soft: #f3f1ec;
+  --surface-sand: #f6f5f4;
+  --surface-chip: #f1f0ee;
+
+  /* Brand accent (orange, faithful to the reference) */
+  --primary: #ff3c00;
+  --primary-deep: #f03800;
+  --on-primary: #ffffff;
+
+  /* Text */
+  --ink: #18191b;
+  --ink-heading: #312e2e;
+  --ink-muted: #6f6c6a;
+  --ink-faint: #949494;
+
+  /* Lines */
+  --hairline: #e0ded9;
+  --hairline-cool: #d8e0e4;
+
+  /* Status colors (not in the reference; chosen for clear meaning) */
+  --status-active-bg: #e1f5ee;
+  --status-active-ink: #157a5b;
+  --status-planned-bg: #faeeda;
+  --status-planned-ink: #854f0b;
+  --status-completed-bg: #e6f1fb;
+  --status-completed-ink: #185fa5;
+  --status-cancelled-bg: #efefef;
+  --status-cancelled-ink: #5e5e5e;
+
+  /* Feedback */
+  --danger: #c0392b;
+  --danger-bg: #fcebeb;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radius (grows with the object) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-xxl: 24px;
+  --radius-pill: 999px;
+
+  /* Spacing */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-section: 64px;
+
+  /* Layout */
+  --container: 1120px;
+}
