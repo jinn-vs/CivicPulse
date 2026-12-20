@@ -13,6 +13,17 @@ export default function InitiativeCard({ initiative }) {
       className="card"
       style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}
     >
+      {initiative.coverImage ? (
+        <img
+          src={initiative.coverImage}
+          alt=""
+          style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 12, marginBottom: 14 }}
+          onError={function (e) {
+            e.target.style.display = 'none';
+          }}
+        />
+      ) : null}
+
       <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
         <span className="chip">{categoryLabel(initiative.category)}</span>
         <span className={statusBadgeClass(initiative.status)}>{statusLabel(initiative.status)}</span>

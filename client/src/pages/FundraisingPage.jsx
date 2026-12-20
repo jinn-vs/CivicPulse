@@ -18,6 +18,7 @@ import {
 } from '../api/fundraising';
 import { apiError } from '../api/client';
 import Spinner from '../components/Spinner';
+import ImageUpload from '../components/ImageUpload';
 
 function money(n) {
   return 'Rs ' + Number(n || 0).toLocaleString();
@@ -307,9 +308,11 @@ export default function FundraisingPage() {
                   </div>
                 </div>
                 <div className="field">
-                  <label>Receipt image link (optional)</label>
-                  <input placeholder="https://…" value={expenseForm.receiptImage}
-                    onChange={function (e) { setExpenseForm({ ...expenseForm, receiptImage: e.target.value }); }} />
+                  <ImageUpload
+                    label="Receipt photo (optional)"
+                    value={expenseForm.receiptImage}
+                    onChange={function (url) { setExpenseForm({ ...expenseForm, receiptImage: url }); }}
+                  />
                 </div>
                 <button type="submit" className="btn btn-primary">Add expense</button>
               </form>

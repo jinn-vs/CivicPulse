@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { updateMyProfile } from '../api/users';
 import { apiError } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import ImageUpload from '../components/ImageUpload';
 
 export default function SettingsPage() {
   const { user, updateUser } = useAuth();
@@ -94,9 +95,15 @@ export default function SettingsPage() {
         </div>
 
         <div className="field">
-          <label htmlFor="profilePicture">Profile picture link (optional)</label>
-          <input id="profilePicture" name="profilePicture" placeholder="https://…" value={form.profilePicture}
-            onChange={handleChange} className={errors.profilePicture ? 'has-error' : ''} />
+          <ImageUpload
+            label="Profile picture (optional)"
+            value={form.profilePicture}
+            onChange={function (url) {
+              setForm(function (old) {
+                return { ...old, profilePicture: url };
+              });
+            }}
+          />
           {errors.profilePicture && <span className="field-error">{errors.profilePicture}</span>}
         </div>
 

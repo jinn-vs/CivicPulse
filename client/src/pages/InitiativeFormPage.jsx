@@ -11,6 +11,7 @@ import { createInitiative, updateInitiative, getInitiative, findSimilar } from '
 import { apiError } from '../api/client';
 import { CATEGORIES } from '../constants';
 import Spinner from '../components/Spinner';
+import ImageUpload from '../components/ImageUpload';
 
 export default function InitiativeFormPage() {
   const { id } = useParams();
@@ -235,9 +236,15 @@ export default function InitiativeFormPage() {
         )}
 
         <div className="field">
-          <label htmlFor="coverImage">Cover image link (optional)</label>
-          <input id="coverImage" name="coverImage" placeholder="https://…" value={form.coverImage}
-            onChange={handleChange} className={errors.coverImage ? 'has-error' : ''} />
+          <ImageUpload
+            label="Cover photo (optional)"
+            value={form.coverImage}
+            onChange={function (url) {
+              setForm(function (old) {
+                return { ...old, coverImage: url };
+              });
+            }}
+          />
           {errors.coverImage && <span className="field-error">{errors.coverImage}</span>}
         </div>
 

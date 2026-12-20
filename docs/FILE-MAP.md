@@ -60,6 +60,7 @@ Har file ka module, owner aur purpose. Viva ke liye reference.
 - [Frontend Core] civic_pulse/client/src/components/NavBar.jsx (Member 1): Top navigation, changes for guests vs logged-in users
 - [Frontend Core] civic_pulse/client/src/components/Footer.jsx (Member 1): Footer with the no-money / no-government disclaimer
 - [Frontend Core] civic_pulse/client/src/components/Spinner.jsx (Member 1): Loading indicator
+- [Frontend Core] civic_pulse/client/src/components/ImageUpload.jsx (Member 1): Pick a photo (phone camera/gallery), compress in browser, upload to Cloudinary, return the URL
 - [Frontend Core] civic_pulse/client/src/pages/LandingPage.jsx (Member 1): Public home page (hero)
 - [Frontend Core] civic_pulse/client/src/pages/HelpPage.jsx (Member 1): About / Help page
 - [Frontend Core] civic_pulse/client/src/pages/NotFoundPage.jsx (Member 1): 404 page
